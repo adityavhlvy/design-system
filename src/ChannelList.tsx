@@ -11,24 +11,27 @@ import {
   PiSpotifyLogoBold,
 } from "react-icons/pi";
 import clsx from "clsx";
-import type { Channel } from "./types";
+import type { Channel, ChannelKind } from "./types";
 
-const ICON: Record<string, IconType> = {
-  Email: PiEnvelopeSimpleBold,
-  Phone: PiPhoneBold,
-  LinkedIn: PiLinkedinLogoBold,
-  GitHub: PiGithubLogoBold,
-  GitLab: PiGitlabLogoBold,
-  Instagram: PiInstagramLogoBold,
-  Spotify: PiSpotifyLogoBold,
+const ICON: Record<ChannelKind, IconType> = {
+  email: PiEnvelopeSimpleBold,
+  phone: PiPhoneBold,
+  linkedin: PiLinkedinLogoBold,
+  github: PiGithubLogoBold,
+  gitlab: PiGitlabLogoBold,
+  instagram: PiInstagramLogoBold,
+  spotify: PiSpotifyLogoBold,
 };
+
+const iconFor = (c: Channel): IconType =>
+  ICON[(c.kind ?? c.name.toLowerCase()) as ChannelKind] ?? PiLinkBold;
 
 /** The one contact list: every channel, same row shape, same order, on every page. */
 export function ChannelList({ channels, className }: { channels: Channel[]; className?: string }) {
   return (
     <ul className={clsx("grid border-t border-current/15 sm:grid-cols-2 sm:gap-x-10", className)}>
       {channels.map((c) => {
-        const Icon = ICON[c.name] ?? PiLinkBold;
+        const Icon = iconFor(c);
         return (
           <li key={c.name} className="border-b border-current/15">
             <a

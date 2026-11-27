@@ -1,11 +1,12 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { PiListBold, PiMagnifyingGlassBold, PiMoonBold, PiSunBold, PiXBold } from "react-icons/pi";
 import clsx from "clsx";
 import { LogoMark } from "./LogoMark";
-import { NAV } from "./nav";
+import { NAV, type NavItem } from "./nav";
 import { useTheme } from "./theme";
 import { ease } from "./motion";
+import { lockScroll } from "./scrollLock";
 
 export interface ShellLinkProps {
   to: string;
@@ -22,47 +23,97 @@ export interface HeaderProps {
   activePath: string;
   onSearch: () => void;
   renderLink: RenderLink;
+  /** Wordmark next to the logo. */
+  brand?: string;
+  /** The one primary action. Pass null to hide it. It is left out of the top nav. */
+  cta?: NavItem | null;
+  nav?: NavItem[];
 }
 
-const TOP = NAV.filter((item) => item.to !== "/hire");
+const DEFAULT_CTA: NavItem = { to: "/hire", label: "Hire me" };
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const isActive = (path: string, to: string) =>
   to === "/" ? path === "/" : path === to || path.startsWith(`${to}/`);
 
-export function Header({ activePath, onSearch, renderLink }: HeaderProps) {
+const detectMac = () => {
+  const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
+  return /mac|iphone|ipad/i.test(nav.userAgentData?.platform || nav.userAgent);
+};
+
+export function Header({
+  activePath,
+  onSearch,
+  renderLink,
+  brand = "adityavhlvy",
+  cta = DEFAULT_CTA,
+  nav = NAV,
+}: HeaderProps) {
   const { theme, toggle } = useTheme();
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Read after mount so server and client render the same first frame.
+  const [isMac, setIsMac] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const top = cta ? nav.filter((item) => item.to !== cta.to) : nav;
 
   // Slide away while reading down, come back the moment the reader scrolls up.
+  // Never hide while keyboard focus sits inside the header.
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > prev && y > 240);
+    const focusInside = headerRef.current?.contains(document.activeElement) ?? false;
+    setHidden(y > prev && y > 240 && !focusInside);
     setScrolled(y > 8);
   });
 
+  useEffect(() => setIsMac(detectMac()), []);
   useEffect(() => setMenuOpen(false), [activePath]);
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    // Keep Tab inside the open menu and the header bar above it.
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") return setMenuOpen(false);
+      if (event.key !== "Tab") return;
+      const items = [headerRef.current, menuRef.current].flatMap((root) =>
+        root ? Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.offsetParent !== null) : [],
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
+    const button = menuButtonRef.current;
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      unlock();
+      // The menu unmounts, so focus would fall to <body>. Send it back.
+      if (!document.activeElement || document.activeElement === document.body || menuRef.current?.contains(document.activeElement)) {
+        button?.focus();
+      }
     };
   }, [menuOpen]);
 
-  const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
-
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <motion.header
+        ref={headerRef}
         animate={{ y: hidden && !menuOpen ? "-100%" : 0 }}
         transition={{ duration: 0.45, ease }}
+        onFocus={() => setHidden(false)}
         className={clsx(
           "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300",
           menuOpen
@@ -76,12 +127,12 @@ export function Header({ activePath, onSearch, renderLink }: HeaderProps) {
           {renderLink({
             to: "/",
             className: "group mr-auto flex items-center gap-2.5",
-            "aria-label": "adityavhlvy, home",
+            "aria-label": `${brand}, home`,
             children: (
               <>
                 <LogoMark className="w-12" />
                 <span className="text-[15px] font-semibold tracking-tight [font-variation-settings:'wdth'_112]">
-                  adityavhlvy
+                  {brand}
                 </span>
               </>
             ),
@@ -89,7 +140,7 @@ export function Header({ activePath, onSearch, renderLink }: HeaderProps) {
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              {TOP.map((item) => {
+              {top.map((item) => {
                 const active = isActive(activePath, item.to);
                 return (
                   <li key={item.to}>
@@ -150,22 +201,24 @@ export function Header({ activePath, onSearch, renderLink }: HeaderProps) {
               </AnimatePresence>
             </button>
 
-            {renderLink({
-              to: "/hire",
-              className:
-                "ml-2 hidden h-9 items-center gap-2 bg-sea px-4 text-sm font-medium text-on-sea transition-colors hover:bg-ink hover:text-paper md:inline-flex",
-              children: (
-                <>
-                  <span aria-hidden="true" className="relative flex size-1.5">
-                    <span className="absolute inset-0 animate-ping rounded-full bg-current opacity-60" />
-                    <span className="relative size-1.5 rounded-full bg-current" />
-                  </span>
-                  Hire me
-                </>
-              ),
-            })}
+            {cta &&
+              renderLink({
+                to: cta.to,
+                className:
+                  "ml-2 hidden h-9 items-center gap-2 bg-sea px-4 text-sm font-medium text-on-sea transition-colors hover:bg-ink hover:text-paper md:inline-flex",
+                children: (
+                  <>
+                    <span aria-hidden="true" className="relative flex size-1.5">
+                      <span className="absolute inset-0 rounded-full bg-current opacity-60 motion-safe:animate-ping" />
+                      <span className="relative size-1.5 rounded-full bg-current" />
+                    </span>
+                    {cta.label}
+                  </>
+                ),
+              })}
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
@@ -182,16 +235,17 @@ export function Header({ activePath, onSearch, renderLink }: HeaderProps) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            ref={menuRef}
             id="mobile-menu"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.5, ease }}
-            className="fixed inset-0 z-30 flex flex-col bg-paper px-5 pt-24 pb-8 lg:hidden"
+            className="fixed inset-0 z-30 flex flex-col overflow-y-auto overscroll-contain bg-paper px-5 pt-24 pb-8 lg:hidden"
           >
             <nav aria-label="Mobile">
               <ul className="space-y-1">
-                {[{ to: "/", label: "Home" }, ...NAV].map((item, index) => (
+                {[{ to: "/", label: "Home" }, ...nav].map((item, index) => (
                   <motion.li
                     key={item.to}
                     initial={{ opacity: 0, y: 24 }}
@@ -204,6 +258,7 @@ export function Header({ activePath, onSearch, renderLink }: HeaderProps) {
                         "display block py-2 text-5xl",
                         isActive(activePath, item.to) ? "text-sea" : "text-ink",
                       ),
+                      "aria-current": isActive(activePath, item.to) ? "page" : undefined,
                       onClick: () => setMenuOpen(false),
                       children: item.label,
                     })}
@@ -218,13 +273,13 @@ export function Header({ activePath, onSearch, renderLink }: HeaderProps) {
                 setMenuOpen(false);
                 onSearch();
               }}
-              className="mt-auto flex h-11 items-center gap-2 self-start border border-line px-4 text-sm text-mute"
+              className="mt-auto flex h-11 items-center gap-2 self-start border border-mute px-4 text-sm text-mute"
             >
               <PiMagnifyingGlassBold aria-hidden="true" /> Jump to a project
             </button>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </MotionConfig>
   );
 }

@@ -1,6 +1,6 @@
 import { ChannelList } from "./ChannelList";
 import { LogoMark } from "./LogoMark";
-import { NAV } from "./nav";
+import { NAV, type NavItem } from "./nav";
 import { wrap } from "./wrap";
 import type { Channel, ShellProfile } from "./types";
 import type { RenderLink } from "./Header";
@@ -9,16 +9,17 @@ export interface FooterProps {
   profile: ShellProfile;
   channels: Channel[];
   renderLink: RenderLink;
+  nav?: NavItem[];
 }
 
-export function Footer({ profile, channels, renderLink }: FooterProps) {
+export function Footer({ profile, channels, renderLink, nav = NAV }: FooterProps) {
   return (
     <footer className="overflow-hidden bg-sunk pt-20 md:pt-28">
       <div className={`${wrap} grid gap-12 md:grid-cols-12 md:gap-6`}>
         <ChannelList channels={channels} className="md:col-span-6" />
         <nav aria-label="Footer" className="grid grid-cols-2 gap-6 md:col-span-5 md:col-start-8">
           <ul className="space-y-2">
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <li key={item.to}>
                 {renderLink({ to: item.to, className: "hover:text-sea", children: item.label })}
               </li>
@@ -30,7 +31,7 @@ export function Footer({ profile, channels, renderLink }: FooterProps) {
 
       <div className={`${wrap} mt-20 flex flex-wrap items-center justify-between gap-4 text-sm text-mute md:mt-24`}>
         <span>
-          © {new Date().getFullYear()} {profile.name}. Map cells binned from Indonesian province boundaries.
+          © {new Date().getFullYear()} {profile.name}.{profile.colophon && ` ${profile.colophon}`}
         </span>
         {renderLink({
           to: "/",

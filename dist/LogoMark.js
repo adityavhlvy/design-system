@@ -2,8 +2,8 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import clsx from "clsx";
 import { useId } from "react";
 import { MARK, SMALL } from "./avnMark";
-// The AVN mark. Geometry and meaning: src/lib/avnMark.ts and the /brand page.
-// Keyframes: styles.css (.avn-*). Colour comes from `color`, so set text-*.
+// The AVN mark. Geometry and meaning: ./avnMark.ts and the /brand page.
+// Keyframes: tokens.css (.avn-*). Colour comes from `color`, so set text-*.
 const viewBox = (m) => `${m.box.x} ${m.box.y} ${m.box.w} ${m.box.h}`;
 /** Wide enough to cover the miter tips, which sit t / (2 sin α) off the centreline. */
 const TRACE_W = MARK.t * 4;

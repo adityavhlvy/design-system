@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { type NavItem } from "./nav";
 export interface ShellLinkProps {
     to: string;
     className: string;
@@ -12,5 +13,10 @@ export interface HeaderProps {
     activePath: string;
     onSearch: () => void;
     renderLink: RenderLink;
+    /** Wordmark next to the logo. */
+    brand?: string;
+    /** The one primary action. Pass null to hide it. It is left out of the top nav. */
+    cta?: NavItem | null;
+    nav?: NavItem[];
 }
-export declare function Header({ activePath, onSearch, renderLink }: HeaderProps): import("react").JSX.Element;
+export declare function Header({ activePath, onSearch, renderLink, brand, cta, nav, }: HeaderProps): import("react").JSX.Element;

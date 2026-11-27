@@ -8,6 +8,9 @@
   --color-line: var(--line);
   --color-sea: var(--sea);
   --color-on-sea: var(--on-sea);
+  --color-land-a: var(--land-a);
+  --color-land-b: var(--land-b);
+  --color-land-c: var(--land-c);
 
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -101,6 +104,11 @@
     line-height: 1.2;
     color: var(--mute);
   }
+  /* Uppercase data labels, for the tools. */
+  .label-caps {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
 }
 
 /* The AVN mark. Geometry lives in avnMark.ts, keyframes here. */
@@ -142,8 +150,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .avn-mark,
+  .avn-trace,
+  .avn-wave,
   .avn-load {
     animation: none !important;
-    stroke-dasharray: none;
+    transition: none !important;
+    stroke-dasharray: none !important;
+  }
+  .group:active .avn-mark {
+    transform: none;
   }
 }
