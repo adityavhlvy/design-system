@@ -76,3 +76,23 @@ for (const { name, selector } of THEMES) {
     expect(contrast(token("line"), token("paper"))).toBeLessThan(UI);
   });
 }
+
+// Tailwind v4 only generates a utility when the theme variable sits in the
+// namespace it reads (`z` reads `--z-index-*`, a background reads
+// `--color-*`). A token in the wrong namespace is silently ignored, which is
+// how `z-shell` and `bg-scrim` became no-ops once already.
+test("layer and scrim tokens sit in the namespaces Tailwind reads", () => {
+  const theme = css.slice(css.indexOf("@theme inline"), css.indexOf("\n}", css.indexOf("@theme inline")));
+  const names = [...theme.matchAll(/--([a-z0-9-]+):/g)].map(([, name]) => name);
+
+  const zTokens = names.filter((n) => n.startsWith("z-"));
+  expect(zTokens.filter((n) => !n.startsWith("z-index-"))).toEqual([]);
+  expect(zTokens).toContain("z-index-shell");
+  expect(zTokens).toContain("z-index-overlay");
+  expect(zTokens).toContain("z-index-top");
+
+  const scrimTokens = names.filter((n) => n.startsWith("scrim"));
+  expect(scrimTokens).toEqual([]);
+  expect(names).toContain("color-scrim");
+  expect(names).toContain("color-scrim-deep");
+});
