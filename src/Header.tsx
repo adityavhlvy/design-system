@@ -6,6 +6,8 @@ import { LogoMark } from "./LogoMark";
 import { NAV, type NavItem } from "./nav";
 import { useTheme } from "./theme";
 import { ease } from "./motion";
+import { iconButtonClass } from "./controls";
+import { wrap } from "./wrap";
 import { lockScroll } from "./scrollLock";
 
 export interface ShellLinkProps {
@@ -123,7 +125,7 @@ export function Header({
               : "border-transparent bg-transparent",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-5 md:px-10">
+        <div className={`${wrap} flex h-16 items-center gap-6`}>
           {renderLink({
             to: "/",
             className: "group mr-auto flex items-center gap-2.5",
@@ -174,7 +176,7 @@ export function Header({
               type="button"
               onClick={onSearch}
               aria-label="Jump to a page or project"
-              className="hidden h-9 items-center gap-2 px-2 text-mute transition-colors hover:text-ink sm:flex"
+              className="hidden h-11 items-center gap-2 px-2 text-mute transition-colors hover:text-ink sm:flex"
             >
               <PiMagnifyingGlassBold aria-hidden="true" />
               <kbd className="border border-line px-1.5 py-0.5 font-mono text-[11px] leading-none">
@@ -186,7 +188,7 @@ export function Header({
               type="button"
               onClick={toggle}
               aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-              className="grid size-9 place-items-center text-mute transition-colors hover:text-ink"
+              className={iconButtonClass}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -205,7 +207,7 @@ export function Header({
               renderLink({
                 to: cta.to,
                 className:
-                  "ml-2 hidden h-9 items-center gap-2 bg-sea px-4 text-sm font-medium text-on-sea transition-colors hover:bg-ink hover:text-paper md:inline-flex",
+                  "ml-2 hidden h-11 items-center gap-2 bg-sea px-4 text-sm font-medium text-on-sea transition-colors hover:bg-ink hover:text-paper md:inline-flex",
                 children: (
                   <>
                     <span aria-hidden="true" className="relative flex size-1.5">
@@ -224,7 +226,7 @@ export function Header({
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="grid size-9 place-items-center lg:hidden"
+              className={iconButtonClass}
             >
               {menuOpen ? <PiXBold aria-hidden="true" /> : <PiListBold aria-hidden="true" />}
             </button>

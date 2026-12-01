@@ -17,6 +17,15 @@
   --font-hand: "Caveat", "Segoe Print", cursive;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-float: 0 24px 60px -20px rgb(18 21 24 / 0.35);
+  --scrim: color-mix(in oklab, var(--ink) 30%, transparent);
+
+  /* Layers. Only these three exist: the shell, anything that covers the page,
+     and anything that must survive an overlay (skip link, toast). */
+  --z-shell: 40;
+  --z-overlay: 50;
+  --z-top: 60;
 }
 
 :root,

@@ -9,5 +9,5 @@ export function Footer({ profile, channels, renderLink, nav = NAV }) {
                         className: "group inline-flex items-center gap-3 text-ink",
                         "aria-label": "Home",
                         children: _jsx(LogoMark, { arrive: false, className: "w-12" }),
-                    })] }), _jsx("p", { "aria-hidden": "true", className: `${wrap} display mt-8 -mb-[0.2em] text-[min(6.6vw,96px)] leading-none whitespace-nowrap`, children: profile.name })] }));
+                    })] }), _jsx("p", { "aria-hidden": "true", className: `${wrap} display mt-8 -mb-[0.2em] whitespace-nowrap text-[min(6.6vw,96px)] leading-none`, children: profile.name })] }));
 }

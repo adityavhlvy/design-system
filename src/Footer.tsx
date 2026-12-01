@@ -41,7 +41,7 @@ export function Footer({ profile, channels, renderLink, nav = NAV }: FooterProps
         })}
       </div>
 
-      <p aria-hidden="true" className={`${wrap} display mt-8 -mb-[0.2em] text-[min(6.6vw,96px)] leading-none whitespace-nowrap`}>
+      <p aria-hidden="true" className={`${wrap} display mt-8 -mb-[0.2em] whitespace-nowrap text-[min(6.6vw,96px)] leading-none`}>
         {profile.name}
       </p>
     </footer>
