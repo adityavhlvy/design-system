@@ -30,6 +30,11 @@ export interface HeaderProps {
   /** The one primary action. Pass null to hide it. It is left out of the top nav. */
   cta?: NavItem | null;
   nav?: NavItem[];
+  /**
+   * Quiet status after the wordmark, for pages that want to say where the
+   * reader is (a section name, a step count). Purely presentational.
+   */
+  status?: ReactNode;
 }
 
 const DEFAULT_CTA: NavItem = { to: "/hire", label: "Hire me" };
@@ -50,6 +55,7 @@ export function Header({
   brand = "adityavhlvy",
   cta = DEFAULT_CTA,
   nav = NAV,
+  status,
 }: HeaderProps) {
   const { theme, toggle } = useTheme();
   const { scrollY } = useScroll();

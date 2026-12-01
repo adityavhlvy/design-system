@@ -17,7 +17,7 @@ const detectMac = () => {
     const nav = navigator;
     return /mac|iphone|ipad/i.test(nav.userAgentData?.platform || nav.userAgent);
 };
-export function Header({ activePath, onSearch, renderLink, brand = "adityavhlvy", cta = DEFAULT_CTA, nav = NAV, }) {
+export function Header({ activePath, onSearch, renderLink, brand = "adityavhlvy", cta = DEFAULT_CTA, nav = NAV, status, }) {
     const { theme, toggle } = useTheme();
     const { scrollY } = useScroll();
     const [hidden, setHidden] = useState(false);
