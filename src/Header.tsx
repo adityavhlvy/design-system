@@ -142,6 +142,23 @@ export function Header({
                 <span className="text-[15px] font-semibold tracking-tight [font-variation-settings:'wdth'_112]">
                   {brand}
                 </span>
+                {status && (
+                  <span aria-hidden="true" className="hidden items-center gap-2 font-mono text-xs text-mute md:flex">
+                    <span className="text-line">/</span>
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={String(status)}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.2 }}
+                        className="whitespace-nowrap"
+                      >
+                        {status}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                )}
               </>
             ),
           })}

@@ -1,4 +1,4 @@
-import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { PiListBold, PiMagnifyingGlassBold, PiMoonBold, PiSunBold, PiXBold } from "react-icons/pi";
@@ -82,7 +82,7 @@ export function Header({ activePath, onSearch, renderLink, brand = "adityavhlvy"
                             to: "/",
                             className: "group mr-auto flex items-center gap-2.5",
                             "aria-label": `${brand}, home`,
-                            children: (_jsxs(_Fragment, { children: [_jsx(LogoMark, { className: "w-12" }), _jsx("span", { className: "text-[15px] font-semibold tracking-tight [font-variation-settings:'wdth'_112]", children: brand })] })),
+                            children: (_jsxs(_Fragment, { children: [_jsx(LogoMark, { className: "w-12" }), _jsx("span", { className: "text-[15px] font-semibold tracking-tight [font-variation-settings:'wdth'_112]", children: brand }), status && (_jsxs("span", { "aria-hidden": "true", className: "hidden items-center gap-2 font-mono text-xs text-mute md:flex", children: [_jsx("span", { className: "text-line", children: "/" }), _jsx(AnimatePresence, { mode: "wait", initial: false, children: _jsx(motion.span, { initial: { opacity: 0, y: 4 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -4 }, transition: { duration: 0.2 }, className: "whitespace-nowrap", children: status }, String(status)) })] }))] })),
                         }), _jsx("nav", { "aria-label": "Primary", className: "hidden lg:block", children: _jsx("ul", { className: "flex items-center gap-1", children: top.map((item) => {
                                     const active = isActive(activePath, item.to);
                                     return (_jsx("li", { children: renderLink({
