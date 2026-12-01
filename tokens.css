@@ -21,15 +21,18 @@
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
   --shadow-float: 0 24px 60px -20px rgb(18 21 24 / 0.35);
-  --scrim: color-mix(in oklab, var(--ink) 30%, transparent);
+
+  /* Scrims. Registered as colours, so `bg-scrim` and `bg-scrim-deep` exist. */
+  --color-scrim: color-mix(in oklab, var(--ink) 30%, transparent);
   /* Screenshot viewer: near-opaque, so the image is the only light on screen. */
-  --scrim-deep: color-mix(in oklab, var(--ink) 96%, transparent);
+  --color-scrim-deep: color-mix(in oklab, var(--ink) 96%, transparent);
 
   /* Layers. Only these three exist: the shell, anything that covers the page,
-     and anything that must survive an overlay (skip link, toast). */
-  --z-shell: 40;
-  --z-overlay: 50;
-  --z-top: 60;
+     and anything that must survive an overlay (skip link, toast). Tailwind
+     reads z values from the `--z-index-*` namespace. */
+  --z-index-shell: 40;
+  --z-index-overlay: 50;
+  --z-index-top: 60;
 }
 
 :root,
