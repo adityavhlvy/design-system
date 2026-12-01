@@ -14,12 +14,16 @@
 
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The hand note is an aside, not a second voice. It only appears on the home
+     page, and only where a short, human aside earns the break in register. */
   --font-hand: "Caveat", "Segoe Print", cursive;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
   --shadow-float: 0 24px 60px -20px rgb(18 21 24 / 0.35);
   --scrim: color-mix(in oklab, var(--ink) 30%, transparent);
+  /* Screenshot viewer: near-opaque, so the image is the only light on screen. */
+  --scrim-deep: color-mix(in oklab, var(--ink) 96%, transparent);
 
   /* Layers. Only these three exist: the shell, anything that covers the page,
      and anything that must survive an overlay (skip link, toast). */
