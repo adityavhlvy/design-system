@@ -8,5 +8,6 @@ export { wrap } from "./wrap";
 export { ease } from "./motion";
 export { useCopy } from "./useCopy";
 export { Toast } from "./Toast";
+export { Portal } from "./Portal";
 export { MARK, SMALL, FAVICON, CLEAR, PHI } from "./avnMark";
 export { buttonClass, fieldClass, chipClass, iconButtonClass } from "./controls";

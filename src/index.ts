@@ -13,6 +13,7 @@ export { ease } from "./motion";
 export { useCopy } from "./useCopy";
 export type { CopyState } from "./useCopy";
 export { Toast } from "./Toast";
+export { Portal } from "./Portal";
 export { MARK, SMALL, FAVICON, CLEAR, PHI } from "./avnMark";
 export { buttonClass, fieldClass, chipClass, iconButtonClass } from "./controls";
 export type { Channel, ChannelKind, ShellProfile } from "./types";
