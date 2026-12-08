@@ -13,14 +13,17 @@ header, footer, logo, nav, and colour system.
 - `buttonClass`, `fieldClass`, `chipClass`, `wrap`.
 - `tokens.css`, the colours, type, `.display`, `.label`, `.label-caps`, and
   the mark keyframes.
+- `tokens.json`, the same palette and fonts in machine-readable form, for
+  design tools that cannot read CSS.
 
 ## Install
 
 ```bash
-bun add "github:adityavhlvy/design-system#v1.1.0"
+bun add "github:adityavhlvy/design-system#v1.4.0"
 ```
 
-`dist/` is committed, so a git install needs no build step. Pin an exact tag.
+`dist/` and `tokens.json` are committed, so a git install needs no build step.
+Pin an exact tag.
 Tags are never moved.
 
 ## Setup
@@ -81,9 +84,10 @@ origin. That keeps the shell identical without sharing a router.
 `Header` also takes `brand`, `nav`, and `cta` (pass `null` to hide the primary
 action). `Footer` takes `nav`, and `profile.colophon` for the small print after
 the copyright line.
+- `tokens.json`, the same palette and fonts in machine-readable form, for
+design tools that cannot read CSS.
 
 ## Theme
-
 `setTheme("light" | "dark" | "system")`. `"system"` clears the stored choice
 and follows the OS, live. `useTheme()` returns `theme` (resolved),
 `preference`, and `toggle`.
