@@ -43,3 +43,26 @@ test("favicon terminals are 2 px wide", () => {
   expect(baseRight - baseLeft).toBe(2);
   expect(top[top.length - 1] - top[top.length - 2]).toBe(2);
 });
+
+// A zero-length line before an arc renders as a miter spike in some engines.
+// Every emitted segment must have two distinct endpoints.
+test("wave has no zero-length segments", () => {
+  const cmds = MARK.wave.match(/[MLA][^MLA]*/g) ?? [];
+  for (const cmd of cmds) {
+    if (cmd[0] !== "L") continue;
+    const [from, to] = [cmds[cmds.indexOf(cmd) - 1], cmd].map((c) =>
+      points(c).at(-1),
+    );
+    expect(from).toBeDefined();
+    expect(to).toBeDefined();
+    expect(`${from?.x},${from?.y}`).not.toBe(`${to?.x},${to?.y}`);
+  }
+});
+
+// The wave must stay lighter than the zigzag. At equal weight it closes the
+// triangle counters as soon as the mark is used at 48 px.
+test("wave stroke is t/φ, lighter than the zigzag", () => {
+  expect(MARK.waveT).toBeCloseTo(MARK.t / PHI, 3);
+  expect(MARK.waveT).toBeLessThan(MARK.t);
+  expect(SMALL.waveT).toBeCloseTo(SMALL.t / PHI, 3);
+});

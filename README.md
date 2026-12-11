@@ -19,7 +19,7 @@ header, footer, logo, nav, and colour system.
 ## Install
 
 ```bash
-bun add "github:adityavhlvy/design-system#v1.4.0"
+bun add "github:adityavhlvy/design-system#v1.5.0"
 ```
 
 `dist/` and `tokens.json` are committed, so a git install needs no build step.

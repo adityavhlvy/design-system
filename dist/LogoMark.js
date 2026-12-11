@@ -14,7 +14,7 @@ const TRACE_W = MARK.t * 4;
  */
 export function LogoMark({ className, arrive = true, replay = false, }) {
     const id = useId();
-    return (_jsxs("svg", { viewBox: viewBox(MARK), "aria-hidden": "true", className: clsx("avn-mark shrink-0 overflow-visible", arrive && "is-arriving", replay && "is-replaying", className), children: [_jsx("mask", { id: id, maskUnits: "userSpaceOnUse", children: _jsx("path", { d: MARK.trace, pathLength: 1, className: "avn-trace", fill: "none", stroke: "#fff", strokeWidth: TRACE_W }) }), _jsx("path", { d: MARK.zig, mask: `url(#${id})`, className: "fill-current" }), _jsx("path", { d: MARK.wave, pathLength: 1, className: "avn-wave stroke-current", fill: "none", strokeWidth: MARK.t })] }));
+    return (_jsxs("svg", { viewBox: viewBox(MARK), "aria-hidden": "true", className: clsx("avn-mark shrink-0 overflow-visible", arrive && "is-arriving", replay && "is-replaying", className), children: [_jsx("mask", { id: id, maskUnits: "userSpaceOnUse", children: _jsx("path", { d: MARK.trace, pathLength: 1, className: "avn-trace", fill: "none", stroke: "#fff", strokeWidth: TRACE_W }) }), _jsx("path", { d: MARK.zig, mask: `url(#${id})`, className: "fill-current" }), _jsx("path", { d: MARK.wave, pathLength: 1, className: "avn-wave stroke-current", fill: "none", strokeWidth: MARK.waveT })] }));
 }
 /** Looping loader: a pen runs the line over a faint copy. Holds still under reduced motion. */
 export function MarkLoader({ className, label = "Loading" }) {
@@ -24,7 +24,7 @@ export function MarkLoader({ className, label = "Loading" }) {
 function StaticPaths({ small = false }) {
     if (small)
         return _jsx("path", { d: SMALL.zig, className: "fill-current" });
-    return (_jsxs(_Fragment, { children: [_jsx("path", { d: MARK.zig, className: "fill-current" }), _jsx("path", { d: MARK.wave, className: "stroke-current", fill: "none", strokeWidth: MARK.t })] }));
+    return (_jsxs(_Fragment, { children: [_jsx("path", { d: MARK.zig, className: "fill-current" }), _jsx("path", { d: MARK.wave, className: "stroke-current", fill: "none", strokeWidth: MARK.waveT })] }));
 }
 /** Still mark. `small` is ΛV alone, for anything under 48 px wide. */
 export function StaticMark({ className, small = false, style }) {

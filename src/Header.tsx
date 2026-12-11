@@ -134,7 +134,9 @@ export function Header({
         <div className={`${wrap} flex h-16 items-center gap-6`}>
           {renderLink({
             to: "/",
-            className: "group mr-auto flex items-center gap-2.5",
+            // gap-3, not gap-2.5: the mark's clear space is H/φ² = 11.3 px at
+            // w-12, so a 10 px gap puts the word inside the exclusion zone.
+            className: "group mr-auto flex items-center gap-3",
             "aria-label": `${brand}, home`,
             children: (
               <>

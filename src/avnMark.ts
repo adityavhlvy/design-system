@@ -64,6 +64,14 @@ function wavePath(pts: Pt[], r: number, trim: number): string {
   const dir = (i: number) => unit(sub(pts[i + 1], pts[i]));
   const start = add(pts[0], mul(dir(0), trim));
   let d = `M${n(start.x)} ${n(start.y)}`;
+  // The arc below ends exactly on the next turn, so the line before it would be
+  // zero length. A zero-length L can render as a miter spike, so skip it.
+  let at = start;
+  const to = (p: Pt) => {
+    if (n(p.x) === n(at.x) && n(p.y) === n(at.y)) return "";
+    at = p;
+    return `L${n(p.x)} ${n(p.y)}`;
+  };
   for (let i = 1; i < pts.length - 1; i++) {
     const u1 = dir(i - 1);
     const u2 = dir(i);
@@ -71,10 +79,11 @@ function wavePath(pts: Pt[], r: number, trim: number): string {
     const a = sub(pts[i], mul(u1, reach));
     const b = add(pts[i], mul(u2, reach));
     const sweep = u1.x * u2.y - u1.y * u2.x > 0 ? 1 : 0;
-    d += `L${n(a.x)} ${n(a.y)}A${n(r)} ${n(r)} 0 0 ${sweep} ${n(b.x)} ${n(b.y)}`;
+    d += `${to(a)}A${n(r)} ${n(r)} 0 0 ${sweep} ${n(b.x)} ${n(b.y)}`;
+    at = b;
   }
   const end = sub(pts[pts.length - 1], mul(dir(pts.length - 2), trim));
-  return `${d}L${n(end.x)} ${n(end.y)}`;
+  return `${d}${to(end)}`;
 }
 
 const n = (v: number) => +v.toFixed(3);
@@ -110,6 +119,13 @@ function build(spec: Spec, withWave: boolean) {
     /** Centreline run past both terminals by t. A thick stroke along it reveals the zigzag in order. */
     trace: `M${ends.map((p) => `${n(p.x)} ${n(p.y)}`).join("L")}`,
     r,
+    /**
+     * Wave weight: t/φ, lighter than the zigzag. At full weight the wave eats
+     * the counters: at 48 px wide each triangle falls to 4 px, which is one
+     * lit pixel after antialiasing. At t/φ they hold 5–6 px, and the wave reads
+     * as the second, softer line the concept describes.
+     */
+    waveT: n(spec.t / PHI),
     /** viewBox that hugs the drawing, overshoot included. */
     box: { x: n(x0), y: n(-spec.o), w: n(x1 - x0), h: n(H + 2 * spec.o) },
     zig: polyPath(shape),

@@ -36,7 +36,7 @@ export function LogoMark({
         <path d={MARK.trace} pathLength={1} className="avn-trace" fill="none" stroke="#fff" strokeWidth={TRACE_W} />
       </mask>
       <path d={MARK.zig} mask={`url(#${id})`} className="fill-current" />
-      <path d={MARK.wave} pathLength={1} className="avn-wave stroke-current" fill="none" strokeWidth={MARK.t} />
+      <path d={MARK.wave} pathLength={1} className="avn-wave stroke-current" fill="none" strokeWidth={MARK.waveT} />
     </svg>
   );
 }
@@ -67,7 +67,7 @@ function StaticPaths({ small = false }: { small?: boolean }) {
   return (
     <>
       <path d={MARK.zig} className="fill-current" />
-      <path d={MARK.wave} className="stroke-current" fill="none" strokeWidth={MARK.t} />
+      <path d={MARK.wave} className="stroke-current" fill="none" strokeWidth={MARK.waveT} />
     </>
   );
 }
